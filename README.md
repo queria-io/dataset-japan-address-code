@@ -25,6 +25,8 @@ Queria の公開データセット address_br・e_stat・geospatial・zipcode・
 | `main.town_small_area` | 1 行が町字と小地域の 1 組。対応の種類・按分の割合・当て方 |
 | `main.town_postal_code` | 1 行が町字と郵便番号の 1 組。当て方は `match_type` |
 | `main.town_shape` | 1 行が 1 町字の形。作り方は `shape_method` |
+| `main.postal_code_area` | 1 行が 1 郵便番号の範囲。町字の形を合わせた形 |
+| `main.postal_code_small_area` | 1 行が郵便番号と小地域の 1 組。小地域の値を郵便番号へ按分する割合 |
 | `main.town_mesh` | 1 行が町字と 3 次メッシュの 1 組。重なりの面積と、それぞれに占める割合 |
 | `main.small_area_mesh` | 1 行が小地域と 3 次メッシュ（約 1km 四方）の 1 組。重なりの面積と、それぞれに占める割合 |
 | `main.aza_shape` | 1 行が法務省の地図の 1 つの大字・丁目・小字。筆の形を合わせた形 |
@@ -114,3 +116,19 @@ WHERE h.lg_code = '082201';
 - 「長岡市のうち川口相川」「青森市（黒石公共職業安定所の管轄区域を除く。）」のような項目は、市区町村の一部として `coverage` を `partial` にします。「のうち」の後ろに続く町・字は市区町村には当てません。その市区町村の大字・町（`address_br.main.mart_town`）に同じ名前が無く、市区町村の名前と一致する項目だけを市区町村として照合します
 - 名前は「ヶ」と「ケ」を正規化して比較します。同じ都道府県に同じ名前の市区町村が 2 つあるとき（北海道の泊村）は照合しません
 - 管轄一覧表に合併・改称の前の名前が残っている市区町村（篠山市、塩釜市）と、廃止された郡（東磐井郡）の項目は照合できず、行になりません
+
+## 郵便番号の範囲（postal_code_area・postal_code_small_area）
+
+公式の郵便番号の区域は無いため、`town_postal_code` で郵便番号が当たる町字の形（`town_shape`）を合わせて範囲にします。大字・町の形を借りた小字と形の無い町字は、同じ大字・町の形を使います。1 つの形に郵便番号が複数当たる町域（丁目や番地、小字で分かれるもの）は、どの郵便番号の範囲にも形をまるごと入れるので、範囲どうしが重なります。
+
+`postal_code_small_area` は、小地域の値を郵便番号へ面積で按分する割合です。重なる形の分は郵便番号の数で等分するので、郵便番号ごとに合計しても同じ人を二重に数えません。
+
+```sql
+-- つくば市の郵便番号ごとの人口（令和2年国勢調査、面積で按分）
+SELECT p.zipcode, round(sum(s.jinko * p.small_area_share)) AS population
+FROM japan_address_code.main.postal_code_small_area AS p
+JOIN e_stat.boundary.small_area AS s ON s.key_code = p.key_code
+WHERE p.key_code LIKE '08220%'
+GROUP BY p.zipcode
+ORDER BY population DESC;
+```
