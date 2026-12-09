@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 小地域と 3 次メッシュの対応
-description: |-
-  国勢調査の小地域（令和2年）と 3 次メッシュ（約 1km 四方）の重なりです。1 行が小地域とメッシュの 1 組です。
+title:
+  ja: 小地域と 3 次メッシュの対応
+  en: Small areas and 3rd-order meshes
+description:
+  ja: |-
+    国勢調査の小地域（令和 2 年）と 3 次メッシュ（約 1km 四方）の重なりです。1 行が小地域とメッシュの 1 組です。
 
-  - 重なりの面積と、それぞれに占める割合で、集計値を面積で按分できます
+    - 重なりの面積と、それぞれに占める割合を使うと、集計値を面積で按分できます
+  en: |-
+    Overlaps between the small areas of the Population Census (2020) and 3rd-order meshes (about 1 km square). Each row is one pair of a small area and a mesh.
+
+    - The overlap area and the proportion of each polygon it covers can be used to apportion aggregate values by area.
 topics:
   - 小地域
   - メッシュ

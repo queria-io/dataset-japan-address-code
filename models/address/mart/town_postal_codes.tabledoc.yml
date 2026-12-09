@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町字と郵便番号の対応
-description: |-
-  町字と郵便番号の対応です。1 行が町字と郵便番号の 1 組です。
+title:
+  ja: 町字と郵便番号の対応
+  en: Towns and postal codes
+description:
+  ja: |-
+    町字と郵便番号の対応です。1 行が町字と郵便番号の 1 組です。
 
-  - 町域が丁目や番地で分かれている所では、1 つの町字に郵便番号が複数当たります
-  - ビルの階ごとの郵便番号は入っていません
+    - 町域が丁目や番地で分かれている場合は、1 つの町字に複数の郵便番号が対応します
+    - ビルの階ごとの郵便番号は含まれていません
+  en: |-
+    A crosswalk between towns and blocks and postal codes. Each row is one pair of a town and a postal code.
+
+    - Where a town is divided by blocks or lot numbers, one town corresponds to several postal codes.
+    - Postal codes for individual floors of a building are not included.
 topics:
   - 町字
   - 郵便番号

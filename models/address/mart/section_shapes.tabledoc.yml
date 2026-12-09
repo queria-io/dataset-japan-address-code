@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法務省の地図の字の形
-description: |-
-  登記所備付地図の筆の形を、大字・丁目・小字の名前ごとに合わせた形です。1 行が 1 つの大字・丁目・小字です。
+title:
+  ja: 法務省の地図の字の形
+  en: Section shapes from the Ministry of Justice map
+description:
+  ja: |-
+    登記所備付地図の筆の形を、大字・丁目・小字の名前ごとに結合した形です。1 行が 1 つの大字・丁目・小字です。
 
-  - 形を持つ筆だけを合わせるため、任意座標系の図面が多い地域では形が欠けます
-  - 登記のない道路や水路は、穴やすき間として残ります
+    - 形を持つ筆だけを結合するため、任意座標系の図面が多い地域では形が欠けます
+    - 登記のない道路や水路は、穴やすき間として残ります
+  en: |-
+    Shapes made by merging the parcel shapes of the registry office map for each name of a larger section, block, or subdivision. Each row is one larger section, block, or subdivision.
+
+    - Only parcels that have a shape are merged, so shapes are missing in areas where most drawings use an arbitrary coordinate system.
+    - Roads and waterways that are not registered remain as holes and gaps.
 topics:
   - 地番
   - 筆

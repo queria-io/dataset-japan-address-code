@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 郵便番号と小地域の対応
-description: |-
-  郵便番号の範囲（postal_code_areas）と国勢調査の小地域（令和2年）の対応です。1 行が郵便番号と小地域の 1 組です。小地域の集計値に small_area_share を掛けて郵便番号ごとに合計すると、郵便番号ごとの値を面積で按分して求められます。
+title:
+  ja: 郵便番号と小地域の対応
+  en: Postal codes and small areas
+description:
+  ja: |-
+    郵便番号の範囲（postal_code_areas）と国勢調査の小地域（令和 2 年）の対応です。1 行が郵便番号と小地域の 1 組です。小地域の集計値に small_area_share を掛けて郵便番号ごとに合計すると、集計値を面積で按分した郵便番号ごとの値を求められます。
 
-  - small_area_share は、小地域の面積のうちこの郵便番号に割り当てた割合です。1 つの町字の形に郵便番号が複数当たるときは、その形の分を郵便番号の数で等分します。範囲が重なる郵便番号で同じ人を二重に数えないためです
-  - 同じ小地域の行を合計すると、郵便番号の当たらない所が無ければ 1 になります。町字の形どうしがわずかに重なって 1 を超えるときは、合計が 1 になるよう割っています
-  - 人口は面積に比例して配るので、同じ小地域の中で住宅の偏りがあっても反映しません
+    - small_area_share は、小地域の面積のうちこの郵便番号に割り当てた割合です。1 つの町字の形に複数の郵便番号が対応するときは、その形の分を郵便番号の数で等分します。範囲が重なる郵便番号で同じ人を二重に集計しないためです
+    - 同じ小地域の行を合計すると、郵便番号が対応しない部分が無ければ 1 になります。町字の形どうしがわずかに重なって合計が 1 を超えるときは、合計が 1 になるように割っています
+    - 人口は面積に比例して配分します。同じ小地域の中で住宅が偏っていても、その偏りは反映されません
+  en: |-
+    A crosswalk between postal code areas (postal_code_areas) and the small areas of the Population Census (2020). Each row is one pair of a postal code and a small area. Multiplying the value of a small area by small_area_share and summing by postal code gives the value apportioned by area for each postal code.
+
+    - small_area_share is the proportion of the small area's area assigned to the postal code. When several postal codes correspond to one town shape, the share of that shape is divided equally by the number of postal codes, so that the same people are not counted twice for postal codes whose areas overlap.
+    - Rows of the same small area sum to 1 unless part of the small area has no postal code. When town shapes overlap slightly and the sum exceeds 1, the shares are divided so that the sum is 1.
+    - Population is distributed in proportion to area, so uneven housing within a small area is not reflected.
 topics:
   - 郵便番号
   - 小地域
