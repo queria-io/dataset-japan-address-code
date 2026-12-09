@@ -94,6 +94,48 @@ def current_version(c: duckdb.DuckDBPyConnection) -> str:
     return c.execute(CHIZU_VERSION).fetchone()[0]
 
 
+# 旧名（main.aza_shape）で公開した前回の形。改名の後の初回だけ読む
+OLD_SHAPES = """
+SELECT lg_code AS local_government_code, oaza AS larger_section_town, chome,
+    koaza AS small_administrative_unit, parcels, ST_AsWKB(geometry) AS geometry, '{version}' AS moj_version
+FROM previous.main.aza_shape
+"""
+
+# 市区町村ごとの、合わせる対象の筆の数
+PARCEL_COUNTS = """
+SELECT local_government_code, count(*)
+FROM geospatial.cadastral_maps.parcels
+WHERE geometry IS NOT NULL
+    AND larger_section_town IS NOT NULL
+    AND land_number NOT LIKE '%地区外%'
+    AND land_number NOT LIKE '%別図%'
+GROUP BY ALL
+ORDER BY ALL
+"""
+
+OLD_PARCEL_COUNTS = "SELECT lg_code, sum(parcels) FROM previous.main.aza_shape GROUP BY ALL ORDER BY ALL"
+
+
+def write_previous(c: duckdb.DuckDBPyConnection, select: str) -> None:
+    for old in AZA_DIR.glob("*.parquet*"):
+        old.unlink()
+    c.execute(f"COPY ({select}) TO '{AZA_DIR / 'previous.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
+
+
+def reuse_old_name(c: duckdb.DuckDBPyConnection, version: str) -> bool:
+    """旧名の前回の形を、市区町村ごとの筆の数が今の cadastral_maps と同じなら使い回す。"""
+    try:
+        old_counts = c.execute(OLD_PARCEL_COUNTS).fetchall()
+    except duckdb.Error as e:
+        logger.info("  旧名の前回の形も読めない: %s", e)
+        return False
+    if old_counts != c.execute(PARCEL_COUNTS).fetchall():
+        logger.info("  旧名の前回の形は筆の数が今と違う")
+        return False
+    write_previous(c, OLD_SHAPES.format(version=version))
+    return True
+
+
 def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
     """前回の section_shapes が同じ cadastral_maps から作ったものなら data/aza に書き出す。"""
     try:
@@ -101,15 +143,14 @@ def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
         versions = c.execute("SELECT DISTINCT moj_version FROM previous.address.section_shapes").fetchall()
     except duckdb.Error as e:
         logger.info("  前回の section_shapes を読めない: %s", e)
-        return False
+        return reuse_old_name(c, version)
     if versions != [(version,)]:
         logger.info("  前回の section_shapes は別の cadastral_maps から作ったもの: %s", versions)
         return False
-    for old in AZA_DIR.glob("*.parquet*"):
-        old.unlink()
-    c.execute(
-        f"COPY (SELECT local_government_code, larger_section_town, chome, small_administrative_unit, parcels, "
-        f"ST_AsWKB(geometry) AS geometry, moj_version FROM previous.address.section_shapes) TO '{AZA_DIR / 'previous.parquet'}' (FORMAT parquet, COMPRESSION zstd)"
+    write_previous(
+        c,
+        "SELECT local_government_code, larger_section_town, chome, small_administrative_unit, parcels, "
+        "ST_AsWKB(geometry) AS geometry, moj_version FROM previous.address.section_shapes",
     )
     return True
 
