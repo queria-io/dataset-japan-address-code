@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: trade_district_small_areas
+    access: public
+    columns:
+      - name: city_code
+      - name: district_name
+      - name: local_government_code
+      - name: key_code
+      - name: town_code
+      - name: larger_section_town_count

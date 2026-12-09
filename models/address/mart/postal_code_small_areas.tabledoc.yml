@@ -1,0 +1,26 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 郵便番号と小地域の対応
+description: |-
+  郵便番号の範囲（postal_code_areas）と国勢調査の小地域（令和2年）の対応です。1 行が郵便番号と小地域の 1 組です。小地域の集計値に small_area_share を掛けて郵便番号ごとに合計すると、郵便番号ごとの値を面積で按分して求められます。
+
+  - small_area_share は、小地域の面積のうちこの郵便番号に割り当てた割合です。1 つの町字の形に郵便番号が複数当たるときは、その形の分を郵便番号の数で等分します。範囲が重なる郵便番号で同じ人を二重に数えないためです
+  - 同じ小地域の行を合計すると、郵便番号の当たらない所が無ければ 1 になります。町字の形どうしがわずかに重なって 1 を超えるときは、合計が 1 になるよう割っています
+  - 人口は面積に比例して配るので、同じ小地域の中で住宅の偏りがあっても反映しません
+topics:
+  - 郵便番号
+  - 小地域
+  - 対応表
+  - 按分
+sources: [dataset, gis, minji05_00494, download]
+columns:
+  - name: postal_code
+    title: 郵便番号
+    description: "7 桁（ハイフンなし）"
+    entity: postal_code
+  - name: key_code
+    title: 小地域コード
+    description: "国勢調査の KEY_CODE（9 桁か 11 桁）。e_stat.boundary.small_area と同じ"
+    entity: small_area
+  - name: small_area_share
+    title: 小地域のうちこの郵便番号に割り当てる割合
+    description: "0〜1"

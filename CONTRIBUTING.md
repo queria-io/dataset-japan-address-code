@@ -12,7 +12,7 @@ uv sync
 FDL_TOKEN=... scripts/build.sh
 ```
 
-法務省の地図の字の形（`aza_shape`）は、geospatial の chizu のデータファイルが変わっていなければ公開中のものを使い回します。
+法務省の地図の字の形（`address.section_shapes`）は、geospatial の chizu のデータファイルが変わっていなければ公開中のものを使い回します。
 
 ### 郵便番号の当て方のテストとベンチマーク
 
