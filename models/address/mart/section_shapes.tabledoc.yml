@@ -39,4 +39,4 @@ columns:
     description: 筆の形を合わせた形（経緯度 JGD2011）
   - name: moj_version
     title: 元にした登記所備付地図のデータ
-    description: 合わせたときの geospatial.chizu のデータの目印（chizu のデータファイルの組の md5）
+    description: 合わせたときの geospatial.cadastral_maps のデータの目印（cadastral_maps のデータファイルの組の md5）

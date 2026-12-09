@@ -26,7 +26,7 @@ columns:
     entity: town
   - name: geometry
     title: 形
-    description: "e_stat の small_area と同じ測地系"
+    description: "e_stat の small_area_boundaries と同じ測地系"
   - name: shape_method
     title: 作り方
     description: "parcel・small_area・voronoi・parent_oaza（データセットの説明を参照）"

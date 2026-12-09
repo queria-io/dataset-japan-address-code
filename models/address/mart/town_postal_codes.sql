@@ -13,9 +13,9 @@ WITH town AS (
 ),
 -- 町字マスタの郵便番号は「6008049;6008050」のように ; で複数並ぶことがある
 abr AS (
-    SELECT DISTINCT local_government_code, street_address_id, replace(trim(unnest(string_split(post_code, ';'))), '-', '') AS postal_code
+    SELECT DISTINCT local_government_code, street_address_id, replace(trim(unnest(string_split(postal_code, ';'))), '-', '') AS postal_code
     FROM {{ ref('stg_address_br__town') }}
-    WHERE post_code IS NOT NULL
+    WHERE postal_code IS NOT NULL
 ),
 city AS (
     SELECT local_government_code, coalesce(

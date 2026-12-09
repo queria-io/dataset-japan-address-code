@@ -1,16 +1,16 @@
 """法務省の地図の筆の形を、大字・丁目・小字ごとに合わせて Parquet にする。
 
 筆は全国 2.45 億あり、dbt の 1 つの集約で合わせるとメモリに乗らないので、公開済みの
-geospatial.chizu.parcel を市区町村ごとに読んで合わせる。形の無い筆（任意座標系）と、図面の外の
+geospatial.cadastral_maps.parcels を市区町村ごとに読んで合わせる。形の無い筆（任意座標系）と、図面の外の
 土地を指す筆（地番に「地区外」「別図」）は使わない。コードは登記所ごとに振られていることが
 あるので、名前の組でまとめる。
 
 全国を合わせるには数時間かかる。法務省の地図は年 1 回しか変わらないので、前回公開した
-address.section_shapes が今の chizu と同じデータから作ったものなら、それを使い回す。
-geospatial はほかのスキーマ（links など）の更新でもバージョンが進むので、chizu のテーブルの
+address.section_shapes が今の cadastral_maps と同じデータから作ったものなら、それを使い回す。
+geospatial はほかのスキーマ（links など）の更新でもバージョンが進むので、cadastral_maps のテーブルの
 データファイルの組で見る。
 
-出力: data/aza/*.parquet（models/address/raw/raw_aza_shape.sql が読む。列は公開名で、geospatial の列名はここで付け替える）
+出力: data/aza/*.parquet（models/address/raw/raw_aza_shape.sql が読む。列は公開名）
 """
 
 import logging
@@ -29,19 +29,19 @@ PREVIOUS = "ducklake:https://data.queria.io/datasets/queria/japan_address_code/m
 SQL = """
 COPY (
     SELECT
-        lg_code AS local_government_code,
-        oaza AS larger_section_town,
+        local_government_code,
+        larger_section_town,
         chome,
-        koaza AS small_administrative_unit,
+        small_administrative_unit,
         count(*) AS parcels,
         ST_AsWKB(ST_CollectionExtract(ST_MakeValid(ST_Union_Agg(geometry)), 3)) AS geometry,
         '{moj_version}' AS moj_version
-    FROM geospatial.chizu.parcel
-    WHERE lg_code = '{lg_code}'
+    FROM geospatial.cadastral_maps.parcels
+    WHERE local_government_code = '{lg_code}'
         AND geometry IS NOT NULL
-        AND oaza IS NOT NULL
-        AND chiban NOT LIKE '%地区外%'
-        AND chiban NOT LIKE '%別図%'
+        AND larger_section_town IS NOT NULL
+        AND land_number NOT LIKE '%地区外%'
+        AND land_number NOT LIKE '%別図%'
     GROUP BY ALL
     ORDER BY ALL
 ) TO '{output}' (FORMAT parquet, COMPRESSION zstd)
@@ -77,25 +77,25 @@ def union_city(lg_code: str) -> str:
     return lg_code
 
 
-# chizu の今のデータの目印。データファイルの名前は書くたびに新しくなるので、
+# cadastral_maps の今のデータの目印。データファイルの名前は書くたびに新しくなるので、
 # 今のデータファイルの組が同じなら同じデータを指す
 CHIZU_VERSION = """
 SELECT 'chizu:' || md5(string_agg(f.path, ',' ORDER BY f.path))
 FROM __ducklake_metadata_geospatial.ducklake_data_file AS f
 JOIN __ducklake_metadata_geospatial.ducklake_table AS t USING (table_id)
 JOIN __ducklake_metadata_geospatial.ducklake_schema AS s USING (schema_id)
-WHERE s.schema_name = 'chizu'
+WHERE s.schema_name = 'cadastral_maps'
     AND s.end_snapshot IS NULL AND t.end_snapshot IS NULL AND f.end_snapshot IS NULL
 """
 
 
 def current_version(c: duckdb.DuckDBPyConnection) -> str:
-    """geospatial.chizu の今のデータの目印。"""
+    """geospatial.cadastral_maps の今のデータの目印。"""
     return c.execute(CHIZU_VERSION).fetchone()[0]
 
 
 def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
-    """前回の section_shapes が同じ chizu から作ったものなら data/aza に書き出す。"""
+    """前回の section_shapes が同じ cadastral_maps から作ったものなら data/aza に書き出す。"""
     try:
         c.execute(f"ATTACH '{PREVIOUS}' AS previous (READ_ONLY)")
         versions = c.execute("SELECT DISTINCT moj_version FROM previous.address.section_shapes").fetchall()
@@ -103,7 +103,7 @@ def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
         logger.info("  前回の section_shapes を読めない: %s", e)
         return False
     if versions != [(version,)]:
-        logger.info("  前回の section_shapes は別の chizu から作ったもの: %s", versions)
+        logger.info("  前回の section_shapes は別の cadastral_maps から作ったもの: %s", versions)
         return False
     for old in AZA_DIR.glob("*.parquet*"):
         old.unlink()
@@ -115,12 +115,12 @@ def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
 
 
 def union_all() -> None:
-    """途中で止まったら、同じ chizu のデータで済んだ市区町村は合わせ直さない。"""
+    """途中で止まったら、同じ cadastral_maps のデータで済んだ市区町村は合わせ直さない。"""
     AZA_DIR.mkdir(parents=True, exist_ok=True)
     marker = AZA_DIR / "moj_version"
     with connect() as c:
         version = current_version(c)
-        logger.info("  chizu のデータ %s", version)
+        logger.info("  cadastral_maps のデータ %s", version)
         if not marker.exists() or marker.read_text() != version:
             for old in AZA_DIR.glob("*.parquet*"):
                 old.unlink()
@@ -128,7 +128,7 @@ def union_all() -> None:
         if reuse_previous(c, version):
             logger.info("  前回の section_shapes を使い回す")
             return
-        cities = [r[0] for r in c.execute("SELECT DISTINCT lg_code FROM geospatial.chizu.source_file ORDER BY 1").fetchall()]
+        cities = [r[0] for r in c.execute("SELECT DISTINCT local_government_code FROM geospatial.cadastral_maps.source_files ORDER BY 1").fetchall()]
     logger.info("  %d 市区町村を合わせる", len(cities))
     for part in AZA_DIR.glob("*.part"):
         part.unlink()

@@ -1,6 +1,6 @@
-{# 不動産取引価格（reinfolib.main.mart_trade_prices）の地区と国勢調査の小地域の対応。
+{# 不動産取引価格（reinfolib.real_estate.trade_prices）の地区と国勢調査の小地域の対応。
    地区名をアドレス・ベース・レジストリの大字・町の名前に当て、その町字を town_small_areas で小地域に結合する。
-   取引には (municipality_code, district_name) と (city_code, district_name) で結合する #}
+   取引には (city_code, district_name) で結合する #}
 
 with district as (
     select * from {{ ref('stg_reinfolib__trade_districts') }}

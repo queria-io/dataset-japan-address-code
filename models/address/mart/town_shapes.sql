@@ -16,7 +16,7 @@ WITH town AS (
         local_government_code,
         street_address_id,
         bool_or(small_administrative_unit IS NOT NULL) AS is_small_administrative_unit,
-        bool_or(rsdt_addr_flg = '1') AS is_rsdt,
+        bool_or(displayed_address_flag = '1') AS is_rsdt,
         any_value(geometry) FILTER (WHERE geometry IS NOT NULL) AS point
     FROM {{ ref('stg_address_br__town') }}
     GROUP BY local_government_code, street_address_id

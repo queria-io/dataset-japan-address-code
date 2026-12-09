@@ -4,25 +4,25 @@ title:
   en: Real estate trade districts and small areas
 description:
   ja: |-
-    不動産取引価格（reinfolib の mart_trade_prices）の地区と、国勢調査の小地域の対応です。1 行が地区と小地域の 1 組です。
+    不動産取引価格（reinfolib の trade_prices）の地区と、国勢調査の小地域の対応です。1 行が地区と小地域の 1 組です。
 
-    - mart_trade_prices の municipality_code・district_name と、このテーブルの city_code・district_name で結合します
+    - reinfolib.real_estate.trade_prices の city_code・district_name と、このテーブルの city_code・district_name で結合します
     - 1 つの地区は、その大字・町にかかる小地域すべてと組になります
     - larger_section_town_count が 1 以外の地区は、大字・町を 1 つに特定できていません
   en: |-
-    A crosswalk between the districts of real estate transaction prices (mart_trade_prices in reinfolib) and the small areas of the Population Census. Each row is one pair of a district and a small area.
+    A crosswalk between the districts of real estate transaction prices (trade_prices in reinfolib) and the small areas of the Population Census. Each row is one pair of a district and a small area.
 
-    - Join mart_trade_prices to this table on municipality_code and district_name in mart_trade_prices, and city_code and district_name in this table.
+    - Join reinfolib.real_estate.trade_prices to this table on city_code and district_name in reinfolib.real_estate.trade_prices, and city_code and district_name in this table.
     - Each district is paired with every small area that overlaps its larger section or town.
     - For districts where larger_section_town_count is not 1, the larger section or town could not be narrowed down to one.
 sources: [reinfolib, dataset, gis]
 columns:
   - name: city_code
     title: 市区町村コード（取引の値のまま）
-    description: mart_trade_prices と同じ値。先頭の 0 が落ちた 4 桁のことがあります
+    description: reinfolib の trade_prices の city_code と同じ値。先頭の 0 が落ちた 4 桁のことがあります
   - name: district_name
     title: 地区名
-    description: mart_trade_prices の district_name と同じ値
+    description: reinfolib の trade_prices の district_name と同じ値
   - name: local_government_code
     title: 全国地方公共団体コード
     description: 6 桁。当てた大字・町の市区町村

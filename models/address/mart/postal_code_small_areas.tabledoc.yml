@@ -28,7 +28,7 @@ columns:
     entity: postal_code
   - name: key_code
     title: 小地域コード
-    description: "国勢調査の KEY_CODE（9 桁か 11 桁）。e_stat.boundary.small_area と同じ"
+    description: "国勢調査の KEY_CODE（9 桁か 11 桁）。e_stat.boundary.small_area_boundaries と同じ"
     entity: small_area
   - name: small_area_share
     title: 小地域のうちこの郵便番号に割り当てる割合

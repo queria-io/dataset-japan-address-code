@@ -1,4 +1,4 @@
-{# 公共職業安定所（ハローワーク）の管轄区域（mhlw.hellowork.jurisdiction_area）を、
+{# 公共職業安定所（ハローワーク）の管轄区域（mhlw.public_employment.jurisdiction_areas）を、
    アドレス・ベース・レジストリの市区町村の名前に当てて、市区町村コードを付ける。
    1 行が市区町村と安定所の 1 組。
 

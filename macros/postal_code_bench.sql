@@ -6,9 +6,9 @@
 {% macro postal_code_bench() %}
 WITH truth AS (
     -- 町字マスタの郵便番号は ; で複数並ぶことがある。どれかが当たれば正解
-    SELECT DISTINCT local_government_code, street_address_id, replace(trim(unnest(string_split(post_code, ';'))), '-', '') AS postal_code
+    SELECT DISTINCT local_government_code, street_address_id, replace(trim(unnest(string_split(postal_code, ';'))), '-', '') AS postal_code
     FROM {{ ref('stg_address_br__town') }}
-    WHERE post_code IS NOT NULL
+    WHERE postal_code IS NOT NULL
 ),
 judged AS (
     SELECT t.local_government_code, t.street_address_id,

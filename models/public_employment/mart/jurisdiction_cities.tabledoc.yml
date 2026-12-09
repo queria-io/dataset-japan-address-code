@@ -8,14 +8,14 @@ description:
 
     - 1 つの市区町村を複数の安定所が管轄することがあります。市区町村の一部だけを管轄する行は、coverage が partial です
     - 出張所・分室（office_kind が branch・annex）の管轄は本所の管轄の一部で、本所の行と同じ市区町村に対応することがあります
-    - 安定所の所在地は、mhlw の hellowork.office と、office_name・office_kind・prefecture_code で結合して取得します
+    - 安定所の所在地は、mhlw の public_employment.offices と、office_name・office_kind・prefecture_code で結合して取得します
     - 管轄一覧表に合併・改称の前の名前が残っている市区町村（丹波篠山市など）は、対応せず行がありません
   en: |-
     A crosswalk from the jurisdictions of public employment security offices (Hello Work) to municipalities. Each row is one pair of a municipality and an office.
 
     - A municipality can be covered by several offices. A row for an office that covers only part of a municipality has coverage set to partial.
     - The jurisdiction of a branch or annex (office_kind is branch or annex) is part of the jurisdiction of the main office, and can correspond to the same municipality as the main office's row.
-    - Join hellowork.office in mhlw on office_name, office_kind, and prefecture_code to get the location of an office.
+    - Join public_employment.offices in mhlw on office_name, office_kind, and prefecture_code to get the location of an office.
     - Municipalities whose pre-merger or pre-renaming names remain in the jurisdiction list (such as Tamba-Sasayama City) have no match and no row.
 sources: [roudoukyoku, dataset]
 columns:
@@ -40,7 +40,7 @@ columns:
     description: 政令指定都市の区
   - name: office_name
     title: 安定所名
-    description: mhlw の hellowork.office・hellowork.jurisdiction と同じ値
+    description: mhlw の public_employment.offices・public_employment.jurisdictions と同じ値
   - name: office_kind
     title: 種類
     description: main=本所、branch=出張所、annex=分室
@@ -51,7 +51,7 @@ columns:
     dimension: categorical
   - name: item_order
     title: 項目の順
-    description: mhlw の hellowork.jurisdiction_area の item_order
+    description: mhlw の public_employment.jurisdiction_areas の item_order
   - name: area_text
     title: 管轄区域の項目
     description: 当てた管轄一覧表の項目（例 稲敷郡のうち阿見町）

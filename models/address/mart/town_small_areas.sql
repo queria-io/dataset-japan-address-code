@@ -5,7 +5,7 @@ WITH town AS (
     SELECT
         local_government_code,
         street_address_id,
-        any_value(efct_date) AS efct_date,
+        any_value(effective_date) AS effective_date,
         any_value({{ kanji_number("larger_section_town || coalesce(chome, '') || coalesce(small_administrative_unit, '')") }}) AS name,
         any_value(geometry) AS geometry
     FROM {{ ref('stg_address_br__town') }}
@@ -67,7 +67,7 @@ SELECT
     p.method,
     p.point_mismatch,
     2020 AS small_area_year,
-    t.efct_date AS valid_from
+    t.effective_date AS valid_from
 FROM located t
 LEFT JOIN pairs p USING (local_government_code, street_address_id)
 ORDER BY t.local_government_code, t.street_address_id, p.key_code

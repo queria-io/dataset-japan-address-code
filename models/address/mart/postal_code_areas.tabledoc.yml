@@ -34,7 +34,7 @@ columns:
     description: "範囲に入れた町字の形の数"
   - name: geometry
     title: 形
-    description: "e_stat の small_area と同じ測地系"
+    description: "e_stat の small_area_boundaries と同じ測地系"
   - name: shared_share
     title: ほかの郵便番号と重なる割合
     description: "0〜1。ほかの郵便番号も当たる町字の形が範囲の面積に占める割合。0 なら重なりなし"

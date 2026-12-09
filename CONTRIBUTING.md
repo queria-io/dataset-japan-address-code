@@ -4,7 +4,7 @@
 
 ## ビルド
 
-全国のビルドは GitHub のランナーのメモリに収まらないため、メモリの多い手元の Mac で実行します。毎月 address_br の更新の翌日に `Check upstream` のワークフローが元のデータセットを確認し、address_br・geospatial の chizu・zipcode のどれかが新しくなったとき、reinfolib に新しい取引の地区が出たとき、mhlw の管轄一覧表が変わったときに Discord に通知します。通知が来たら次を実行します。
+全国のビルドは GitHub のランナーのメモリに収まらないため、メモリの多い手元の Mac で実行します。毎月 address_br の更新の翌日に `Check upstream` のワークフローが元のデータセットを確認し、address_br・geospatial の cadastral_maps・zipcode のどれかが新しくなったとき、reinfolib に新しい取引の地区が出たとき、mhlw の管轄一覧表が変わったときに Discord に通知します。通知が来たら次を実行します。
 
 ```bash
 git clone https://github.com/queria-io/dataset-shared.git shared  # 更新は git -C shared pull
@@ -12,7 +12,7 @@ uv sync
 FDL_TOKEN=... scripts/build.sh
 ```
 
-法務省の地図の字の形（`address.section_shapes`）は、geospatial の chizu のデータファイルが変わっていなければ公開中のものを使い回します。
+法務省の地図の字の形（`address.section_shapes`）は、geospatial の cadastral_maps のデータファイルが変わっていなければ公開中のものを使い回します。
 
 ### 郵便番号の当て方のテストとベンチマーク
 
