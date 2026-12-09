@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町字と小地域の対応
-description: |-
-  町字と国勢調査の小地域（令和2年）の対応です。1 行が町字と小地域の 1 組です。
+title:
+  ja: 町字と小地域の対応
+  en: Towns and small areas
+description:
+  ja: |-
+    町字と国勢調査の小地域（令和 2 年）の対応です。1 行が町字と小地域の 1 組です。
 
-  - 町字は local_government_code と street_address_id の組で一意です。street_address_id だけで結合しないでください
-  - 1 対 1 でない町字があります。match_type で対応の種類を確認してください
+    - 町字は local_government_code と street_address_id の組で一意です。street_address_id だけで結合しないでください
+    - 町字と小地域が 1 対 1 に対応しないものがあります。match_type で対応の種類を確認してください
+  en: |-
+    A crosswalk between towns and blocks and the small areas of the Population Census (2020). Each row is one pair of a town and a small area.
+
+    - A town is unique by the pair of local_government_code and street_address_id. Do not join on street_address_id alone.
+    - Some towns do not correspond one to one to small areas. Check match_type for the type of correspondence.
 topics:
   - 町字
   - 小地域

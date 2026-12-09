@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町字と 3 次メッシュの対応
-description: |-
-  町字と 3 次メッシュ（約 1km 四方）の重なりです。1 行が町字とメッシュの 1 組です。
+title:
+  ja: 町字と 3 次メッシュの対応
+  en: Towns and 3rd-order meshes
+description:
+  ja: |-
+    町字と 3 次メッシュ（約 1km 四方）の重なりです。1 行が町字とメッシュの 1 組です。
 
-  - 重なりの面積と、それぞれに占める割合で、集計値を面積で按分できます
-  - 大字・町の形を借りた小字は入っていません。同じ大字・町（street_address_id の末尾 000）の行を使います
+    - 重なりの面積と、それぞれに占める割合を使うと、集計値を面積で按分できます
+    - 大字・町の形を借りた小字は含まれていません。同じ大字・町（street_address_id の末尾が 000）の行を使います
+  en: |-
+    Overlaps between towns and blocks and 3rd-order meshes (about 1 km square). Each row is one pair of a town and a mesh.
+
+    - The overlap area and the proportion of each polygon it covers can be used to apportion aggregate values by area.
+    - Subdivisions that borrow the shape of their larger section or town are not included. Use the rows of the same larger section or town (street_address_id ending in 000).
 topics:
   - 町字
   - メッシュ

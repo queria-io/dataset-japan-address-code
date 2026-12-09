@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 郵便番号の範囲
-description: |-
-  郵便番号の範囲です。1 行が郵便番号 1 つです。公式の郵便番号の区域は無いため、町字と郵便番号の対応（town_postal_codes）と町字の形（town_shapes）から作っています。
+title:
+  ja: 郵便番号の範囲
+  en: Postal code areas
+description:
+  ja: |-
+    郵便番号の範囲です。1 行が郵便番号 1 つです。公式の郵便番号の区域データは無いため、町字と郵便番号の対応（town_postal_codes）と町字の形（town_shapes）から作っています。
 
-  - 範囲は、その郵便番号が当たる町字の形を合わせたものです。大字・町の形を借りた小字と形の無い町字は、同じ大字・町（street_address_id の末尾 000）の形を使います
-  - 町域が丁目や番地、小字で分かれていて 1 つの形に郵便番号が複数当たるときは、どの郵便番号の範囲にも形をまるごと入れます。このため範囲どうしが重なることがあります。重なる所の割合は shared_share です
-  - 町字に当たらない郵便番号（大口事業所の個別番号など）は入っていません
+    - 範囲は、その郵便番号に対応する町字の形を結合したものです。大字・町の形を借りた小字と、形の無い町字には、同じ大字・町（street_address_id の末尾が 000）の形を使います
+    - 町域が丁目・番地・小字で分かれていて、1 つの形に複数の郵便番号が対応するときは、どの郵便番号の範囲にもその形全体を含めます。このため、範囲どうしが重なることがあります。重なる部分の割合は shared_share です
+    - 町字に対応しない郵便番号（大口事業所の個別番号など）は含まれていません
+  en: |-
+    Areas of postal codes. Each row is one postal code. There is no official data for postal code areas, so they are built from the town-to-postal-code crosswalk (town_postal_codes) and the town shapes (town_shapes).
+
+    - The area is the union of the shapes of the towns that correspond to the postal code. For a subdivision that borrows the shape of its larger section or town, and for a town without a shape, the shape of the same larger section or town (street_address_id ending in 000) is used.
+    - When a town is divided into blocks, lot numbers, or subdivisions and several postal codes correspond to one shape, the whole shape is included in the area of every one of those postal codes. Areas can therefore overlap. shared_share is the proportion of the overlap.
+    - Postal codes that do not correspond to a town (such as individual codes of large business sites) are not included.
 topics:
   - 郵便番号
   - 町字

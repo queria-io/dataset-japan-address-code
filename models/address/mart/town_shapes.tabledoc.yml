@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町字の形
-description: |-
-  町字の形です。公式の町字の形はないため、国勢調査の小地域と法務省の地図の筆の形から作っています。
+title:
+  ja: 町字の形
+  en: Town shapes
+description:
+  ja: |-
+    町字の形です。公式の町字の形は無いため、国勢調査の小地域と法務省の地図の筆の形から作っています。
 
-  - 作り方は shape_method で分かれます
+    - 作り方は shape_method の値によって異なります
+  en: |-
+    Shapes of towns and blocks. There is no official shape data for towns and blocks, so they are built from the small areas of the Population Census and the parcel shapes of the Ministry of Justice map.
+
+    - The method of construction differs by the value of shape_method.
 topics:
   - 町字
   - 境界
