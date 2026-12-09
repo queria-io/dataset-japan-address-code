@@ -6,11 +6,11 @@ geospatial.chizu.parcel を市区町村ごとに読んで合わせる。形の�
 あるので、名前の組でまとめる。
 
 全国を合わせるには数時間かかる。法務省の地図は年 1 回しか変わらないので、前回公開した
-main.aza_shape が今の chizu と同じデータから作ったものなら、それを使い回す。
+address.section_shapes が今の chizu と同じデータから作ったものなら、それを使い回す。
 geospatial はほかのスキーマ（links など）の更新でもバージョンが進むので、chizu のテーブルの
 データファイルの組で見る。
 
-出力: data/aza/*.parquet（models/main/raw/raw_aza_shape.sql が読む）
+出力: data/aza/*.parquet（models/address/raw/raw_aza_shape.sql が読む。列は公開名で、geospatial の列名はここで付け替える）
 """
 
 import logging
@@ -29,7 +29,10 @@ PREVIOUS = "ducklake:https://data.queria.io/datasets/queria/japan_address_code/m
 SQL = """
 COPY (
     SELECT
-        lg_code, oaza, chome, koaza,
+        lg_code AS local_government_code,
+        oaza AS larger_section_town,
+        chome,
+        koaza AS small_administrative_unit,
         count(*) AS parcels,
         ST_AsWKB(ST_CollectionExtract(ST_MakeValid(ST_Union_Agg(geometry)), 3)) AS geometry,
         '{moj_version}' AS moj_version
@@ -92,21 +95,21 @@ def current_version(c: duckdb.DuckDBPyConnection) -> str:
 
 
 def reuse_previous(c: duckdb.DuckDBPyConnection, version: str) -> bool:
-    """前回の aza_shape が同じ chizu から作ったものなら data/aza に書き出す。"""
+    """前回の section_shapes が同じ chizu から作ったものなら data/aza に書き出す。"""
     try:
         c.execute(f"ATTACH '{PREVIOUS}' AS previous (READ_ONLY)")
-        versions = c.execute("SELECT DISTINCT moj_version FROM previous.main.aza_shape").fetchall()
+        versions = c.execute("SELECT DISTINCT moj_version FROM previous.address.section_shapes").fetchall()
     except duckdb.Error as e:
-        logger.info("  前回の aza_shape を読めない: %s", e)
+        logger.info("  前回の section_shapes を読めない: %s", e)
         return False
     if versions != [(version,)]:
-        logger.info("  前回の aza_shape は別の chizu から作ったもの: %s", versions)
+        logger.info("  前回の section_shapes は別の chizu から作ったもの: %s", versions)
         return False
     for old in AZA_DIR.glob("*.parquet*"):
         old.unlink()
     c.execute(
-        f"COPY (SELECT lg_code, oaza, chome, koaza, parcels, ST_AsWKB(geometry) AS geometry, moj_version "
-        f"FROM previous.main.aza_shape) TO '{AZA_DIR / 'previous.parquet'}' (FORMAT parquet, COMPRESSION zstd)"
+        f"COPY (SELECT local_government_code, larger_section_town, chome, small_administrative_unit, parcels, "
+        f"ST_AsWKB(geometry) AS geometry, moj_version FROM previous.address.section_shapes) TO '{AZA_DIR / 'previous.parquet'}' (FORMAT parquet, COMPRESSION zstd)"
     )
     return True
 
@@ -123,7 +126,7 @@ def union_all() -> None:
                 old.unlink()
             marker.write_text(version)
         if reuse_previous(c, version):
-            logger.info("  前回の aza_shape を使い回す")
+            logger.info("  前回の section_shapes を使い回す")
             return
         cities = [r[0] for r in c.execute("SELECT DISTINCT lg_code FROM geospatial.chizu.source_file ORDER BY 1").fetchall()]
     logger.info("  %d 市区町村を合わせる", len(cities))

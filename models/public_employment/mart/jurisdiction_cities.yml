@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: jurisdiction_cities
+    access: public
+    columns:
+      - name: local_government_code
+      - name: city_code
+      - name: prefecture_code
+      - name: prefecture
+      - name: county
+      - name: city_and_county
+      - name: ward
+      - name: office_name
+      - name: office_kind
+      - name: coverage
+      - name: item_order
+      - name: area_text
