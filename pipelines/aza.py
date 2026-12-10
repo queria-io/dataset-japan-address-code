@@ -101,11 +101,11 @@ SELECT lg_code AS local_government_code, oaza AS larger_section_town, chome,
 FROM previous.main.aza_shape
 """
 
-# 市区町村ごとの、合わせる対象の筆の数
+# 市区町村ごとの、合わせる対象の筆の数。形の有無は latitude で見て、重い geometry を読まない
 PARCEL_COUNTS = """
 SELECT local_government_code, count(*)
 FROM geospatial.cadastral_maps.parcels
-WHERE geometry IS NOT NULL
+WHERE latitude IS NOT NULL
     AND larger_section_town IS NOT NULL
     AND land_number NOT LIKE '%地区外%'
     AND land_number NOT LIKE '%別図%'
