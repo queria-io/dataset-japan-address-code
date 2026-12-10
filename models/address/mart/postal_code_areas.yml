@@ -1,0 +1,11 @@
+version: 2
+models:
+- name: postal_code_areas
+  access: public
+  columns:
+  - name: postal_code
+    data_tests: [unique, not_null]
+  - name: local_government_code
+  - name: town_count
+  - name: geometry
+  - name: shared_share

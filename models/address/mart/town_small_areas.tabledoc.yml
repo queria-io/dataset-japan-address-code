@@ -1,0 +1,53 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町字と小地域の対応
+  en: Towns and small areas
+description:
+  ja: |-
+    町字と国勢調査の小地域（令和 2 年）の対応です。1 行が町字と小地域の 1 組です。
+
+    - 町字は local_government_code と street_address_id の組で一意です。street_address_id だけで結合しないでください
+    - 町字と小地域が 1 対 1 に対応しないものがあります。match_type で対応の種類を確認してください
+  en: |-
+    A crosswalk between towns and blocks and the small areas of the Population Census (2020). Each row is one pair of a town and a small area.
+
+    - A town is unique by the pair of local_government_code and street_address_id. Do not join on street_address_id alone.
+    - Some towns do not correspond one to one to small areas. Check match_type for the type of correspondence.
+topics:
+  - 町字
+  - 小地域
+  - 対応表
+sources: [dataset, gis]
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: "6 桁（検査数字あり）"
+    entity: city
+  - name: street_address_id
+    title: 町字ID
+    description: "7 桁。local_government_code との組で一意"
+    entity: town
+  - name: key_code
+    title: 小地域コード
+    description: "国勢調査の KEY_CODE。当たる小地域がない町字は空"
+    entity: small_area
+  - name: match_type
+    title: 対応の種類
+    description: "one_to_one・town_split・towns_merged・many_to_many"
+  - name: town_share
+    title: 町字のうちこの小地域に入る割合
+    description: "0〜1。町字が 1 つの小地域にだけ当たるとき 1"
+  - name: small_area_share
+    title: 小地域のうちこの町字に入る割合
+    description: "0〜1。one_to_one のとき 1。それ以外は空"
+  - name: method
+    title: 当て方
+    description: "name（名前の一致）、point（代表点が入る小地域）"
+  - name: point_mismatch
+    title: 代表点の食い違い
+    description: "名前で当たったが、代表点がこの小地域の外にあるとき true"
+  - name: small_area_year
+    title: 小地域の年
+    description: "小地域の境界の国勢調査の年"
+  - name: valid_from
+    title: 町字の効力発生日

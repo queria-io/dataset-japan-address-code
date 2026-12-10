@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: japan_address_code
-title: 住所コード対応表
-description: |-
-  アドレス・ベース・レジストリの町字（lg_code と machiaza_id）と、国勢調査の小地域・郵便番号・3 次メッシュの対応表です。町字の形と、不動産取引の地区・ハローワークの管轄区域を地域コードに当てた対応表も収録しています。
+title:
+  ja: 住所コード対応表
+  en: Address code crosswalk
+description:
+  ja: |-
+    アドレス・ベース・レジストリの町字（local_government_code と street_address_id）と、国勢調査の小地域・郵便番号・3 次メッシュの対応表です。町字の形と、不動産取引の地区・ハローワークの管轄区域を地域コードに対応させたテーブルも収録しています。
 
-  出典：「アドレス・ベース・レジストリ」（デジタル庁）、「国勢調査 町丁・字等別境界データ」（総務省統計局）、「登記所備付地図データ」（法務省）、「郵便番号データ」（日本郵便）、「不動産情報ライブラリ」（国土交通省）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
+    出典：「アドレス・ベース・レジストリ」（デジタル庁）、「国勢調査 町丁・字等別境界データ」（総務省統計局）、「登記所備付地図データ」（法務省）、「郵便番号データ」（日本郵便）、「不動産情報ライブラリ」（国土交通省）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
+  en: |-
+    A crosswalk between the towns and blocks (local_government_code and street_address_id) of the Address Base Registry and the small areas of the Population Census, postal codes, and 3rd-order meshes. It also has crosswalks that match the shapes of towns and blocks, the districts of real estate transactions, and the jurisdictions of Hello Work offices to area codes.
+
+    Source: "Address Base Registry" (Digital Agency), "Population Census: Boundary Data by Town and Block" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications), "Registry Office Map Data" (Ministry of Justice), "Postal Code Data" (Japan Post), "Real Estate Information Library" (Ministry of Land, Infrastructure, Transport and Tourism), "List of Prefectural Labour Bureau Locations" (Ministry of Health, Labour and Welfare). Processed by Queria.
 image: cover.png
 topics:
   - 住所
@@ -71,7 +78,11 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
-  - name: main
-    title: メイン
+  - name: address
+    title: 住所（町字・小地域・郵便番号・メッシュ）
+  - name: real_estate
+    title: 不動産取引の地区
+  - name: public_employment
+    title: 公共職業安定所の管轄
 
 synonyms: [住所 ID 対応表, 町字 小地域 対応, crosswalk, 取引 地区 小地域, 管轄ハローワーク, 公共職業安定所 管轄]

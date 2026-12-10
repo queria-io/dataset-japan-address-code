@@ -1,0 +1,19 @@
+version: 2
+models:
+- name: section_shapes
+  access: public
+  columns:
+  - name: local_government_code
+    data_type: varchar
+  - name: larger_section_town
+    data_type: varchar
+  - name: chome
+    data_type: varchar
+  - name: small_administrative_unit
+    data_type: varchar
+  - name: parcels
+    data_type: bigint
+  - name: geometry
+    data_type: geometry
+  - name: moj_version
+    data_type: varchar

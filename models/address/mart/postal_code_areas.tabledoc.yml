@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 郵便番号の範囲
+  en: Postal code areas
+description:
+  ja: |-
+    郵便番号の範囲です。1 行が郵便番号 1 つです。公式の郵便番号の区域データは無いため、町字と郵便番号の対応（town_postal_codes）と町字の形（town_shapes）から作っています。
+
+    - 範囲は、その郵便番号に対応する町字の形を結合したものです。大字・町の形を借りた小字と、形の無い町字には、同じ大字・町（street_address_id の末尾が 000）の形を使います
+    - 町域が丁目・番地・小字で分かれていて、1 つの形に複数の郵便番号が対応するときは、どの郵便番号の範囲にもその形全体を含めます。このため、範囲どうしが重なることがあります。重なる部分の割合は shared_share です
+    - 町字に対応しない郵便番号（大口事業所の個別番号など）は含まれていません
+  en: |-
+    Areas of postal codes. Each row is one postal code. There is no official data for postal code areas, so they are built from the town-to-postal-code crosswalk (town_postal_codes) and the town shapes (town_shapes).
+
+    - The area is the union of the shapes of the towns that correspond to the postal code. For a subdivision that borrows the shape of its larger section or town, and for a town without a shape, the shape of the same larger section or town (street_address_id ending in 000) is used.
+    - When a town is divided into blocks, lot numbers, or subdivisions and several postal codes correspond to one shape, the whole shape is included in the area of every one of those postal codes. Areas can therefore overlap. shared_share is the proportion of the overlap.
+    - Postal codes that do not correspond to a town (such as individual codes of large business sites) are not included.
+topics:
+  - 郵便番号
+  - 町字
+  - 境界
+sources: [dataset, gis, minji05_00494, download]
+columns:
+  - name: postal_code
+    title: 郵便番号
+    description: "7 桁（ハイフンなし）"
+    entity: postal_code
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: "6 桁（検査数字あり）。複数の市区町村にまたがる郵便番号は小さい方のコード"
+    entity: city
+  - name: town_count
+    title: 町字の形の数
+    description: "範囲に入れた町字の形の数"
+  - name: geometry
+    title: 形
+    description: "e_stat の small_area_boundaries と同じ測地系"
+  - name: shared_share
+    title: ほかの郵便番号と重なる割合
+    description: "0〜1。ほかの郵便番号も当たる町字の形が範囲の面積に占める割合。0 なら重なりなし"
