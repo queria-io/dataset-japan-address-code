@@ -20,34 +20,70 @@ topics:
 sources: [dataset, gis]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: "6 桁（検査数字あり）"
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: "6 桁（検査数字あり）"
+      en: 6 digits (with check digit)
     entity: city
   - name: street_address_id
-    title: 町字ID
-    description: "7 桁。local_government_code との組で一意"
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: "7 桁。local_government_code との組で一意"
+      en: 7 digits. Unique in combination with local_government_code
     entity: town
   - name: key_code
-    title: 小地域コード
-    description: "国勢調査の KEY_CODE。当たる小地域がない町字は空"
+    title:
+      ja: 小地域コード
+      en: Small area code
+    description:
+      ja: "国勢調査の KEY_CODE。当たる小地域がない町字は空"
+      en: Population Census KEY_CODE. Empty for town areas with no matching small area
     entity: small_area
   - name: match_type
-    title: 対応の種類
+    title:
+      ja: 対応の種類
+      en: Type of correspondence
     description: "one_to_one・town_split・towns_merged・many_to_many"
   - name: town_share
-    title: 町字のうちこの小地域に入る割合
-    description: "0〜1。町字が 1 つの小地域にだけ当たるとき 1"
+    title:
+      ja: 町字のうちこの小地域に入る割合
+      en: Share of the machiaza falling within this small area
+    description:
+      ja: "0〜1。町字が 1 つの小地域にだけ当たるとき 1"
+      en: 0-1. 1 when the town area matches only one small area
   - name: small_area_share
-    title: 小地域のうちこの町字に入る割合
-    description: "0〜1。one_to_one のとき 1。それ以外は空"
+    title:
+      ja: 小地域のうちこの町字に入る割合
+      en: Share of the small area falling within this town block
+    description:
+      ja: "0〜1。one_to_one のとき 1。それ以外は空"
+      en: 0-1. 1 when one_to_one. Otherwise empty
   - name: method
-    title: 当て方
-    description: "name（名前の一致）、point（代表点が入る小地域）"
+    title:
+      ja: 当て方
+      en: Matching method
+    description:
+      ja: "name（名前の一致）、point（代表点が入る小地域）"
+      en: name (name match), point (small area containing the representative point)
   - name: point_mismatch
-    title: 代表点の食い違い
-    description: "名前で当たったが、代表点がこの小地域の外にあるとき true"
+    title:
+      ja: 代表点の食い違い
+      en: Discrepancy between representative points
+    description:
+      ja: "名前で当たったが、代表点がこの小地域の外にあるとき true"
+      en: true when matched by name but the representative point is outside this small area
   - name: small_area_year
-    title: 小地域の年
-    description: "小地域の境界の国勢調査の年"
+    title:
+      ja: 小地域の年
+      en: Year of the small area
+    description:
+      ja: "小地域の境界の国勢調査の年"
+      en: Year of the Population Census for the small area boundaries
   - name: valid_from
-    title: 町字の効力発生日
+    title:
+      ja: 町字の効力発生日
+      en: Effective date of machiaza

@@ -20,38 +20,78 @@ description:
 sources: [roudoukyoku, dataset]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。政令指定都市は区のコード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。政令指定都市は区のコード
+      en: 6 digits. Ward code for designated cities
     entity: city
   - name: city_code
-    title: 市区町村コード
-    description: local_government_code の先頭 5 桁
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: local_government_code の先頭 5 桁
+      en: First 5 digits of local_government_code
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: ward
-    title: 区名
-    description: 政令指定都市の区
+    title:
+      ja: 区名
+      en: Ward name
+    description:
+      ja: 政令指定都市の区
+      en: Ward of a designated city
   - name: office_name
-    title: 安定所名
-    description: mhlw の public_employment.offices・public_employment.jurisdictions と同じ値
+    title:
+      ja: 安定所名
+      en: Employment security office name
+    description:
+      ja: mhlw の public_employment.offices・public_employment.jurisdictions と同じ値
+      en: Same value as public_employment.offices and public_employment.jurisdictions in mhlw
   - name: office_kind
-    title: 種類
-    description: main=本所、branch=出張所、annex=分室
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: main=本所、branch=出張所、annex=分室
+      en: main=main office, branch=branch office, annex=annex office
     dimension: categorical
   - name: coverage
-    title: 管轄の範囲
-    description: full=市区町村の全域、partial=市区町村の一部（「のうち」や「を除く」の付いた項目）
+    title:
+      ja: 管轄の範囲
+      en: Scope of jurisdiction
+    description:
+      ja: full=市区町村の全域、partial=市区町村の一部（「のうち」や「を除く」の付いた項目）
+      en: full=entire municipality, partial=part of a municipality (items with "のうち" (of which) or "を除く" (excluding))
     dimension: categorical
   - name: item_order
-    title: 項目の順
-    description: mhlw の public_employment.jurisdiction_areas の item_order
+    title:
+      ja: 項目の順
+      en: Item order
+    description:
+      ja: mhlw の public_employment.jurisdiction_areas の item_order
+      en: item_order of public_employment.jurisdiction_areas in mhlw
   - name: area_text
-    title: 管轄区域の項目
-    description: 当てた管轄一覧表の項目（例 稲敷郡のうち阿見町）
+    title:
+      ja: 管轄区域の項目
+      en: Jurisdiction area item
+    description:
+      ja: 当てた管轄一覧表の項目（例 稲敷郡のうち阿見町）
+      en: Entry in the jurisdiction list that was matched (e.g., "稲敷郡のうち阿見町" (Ami Town, within Inashiki District))

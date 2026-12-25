@@ -22,19 +22,39 @@ topics:
 sources: [dataset, gis, minji05_00494, download]
 columns:
   - name: postal_code
-    title: 郵便番号
-    description: "7 桁（ハイフンなし）"
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: "7 桁（ハイフンなし）"
+      en: 7 digits (no hyphen)
     entity: postal_code
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: "6 桁（検査数字あり）。複数の市区町村にまたがる郵便番号は小さい方のコード"
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: "6 桁（検査数字あり）。複数の市区町村にまたがる郵便番号は小さい方のコード"
+      en: 6 digits (with check digit). For postal codes spanning multiple municipalities, the smaller code
     entity: city
   - name: town_count
-    title: 町字の形の数
-    description: "範囲に入れた町字の形の数"
+    title:
+      ja: 町字の形の数
+      en: Number of shapes of the machiaza
+    description:
+      ja: "範囲に入れた町字の形の数"
+      en: Number of town and block shapes included in the range
   - name: geometry
-    title: 形
-    description: "e_stat の small_area_boundaries と同じ測地系"
+    title:
+      ja: 形
+      en: Shape
+    description:
+      ja: "e_stat の small_area_boundaries と同じ測地系"
+      en: Same geodetic datum as small_area_boundaries in e_stat
   - name: shared_share
-    title: ほかの郵便番号と重なる割合
-    description: "0〜1。ほかの郵便番号も当たる町字の形が範囲の面積に占める割合。0 なら重なりなし"
+    title:
+      ja: ほかの郵便番号と重なる割合
+      en: Share overlapping with other postal codes
+    description:
+      ja: "0〜1。ほかの郵便番号も当たる町字の形が範囲の面積に占める割合。0 なら重なりなし"
+      en: 0-1. Share of the range's area occupied by town area shapes that other postal codes also match. 0 means no overlap

@@ -17,19 +17,39 @@ topics:
 sources: [dataset, gis, minji05_00494]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: "6 桁（検査数字あり）"
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: "6 桁（検査数字あり）"
+      en: 6 digits (with check digit)
     entity: city
   - name: street_address_id
-    title: 町字ID
-    description: "7 桁。local_government_code との組で一意"
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: "7 桁。local_government_code との組で一意"
+      en: 7 digits. Unique in combination with local_government_code
     entity: town
   - name: geometry
-    title: 形
-    description: "e_stat の small_area_boundaries と同じ測地系"
+    title:
+      ja: 形
+      en: Shape
+    description:
+      ja: "e_stat の small_area_boundaries と同じ測地系"
+      en: Same geodetic datum as small_area_boundaries in e_stat
   - name: shape_method
-    title: 作り方
-    description: "parcel・small_area・voronoi・parent_oaza（データセットの説明を参照）"
+    title:
+      ja: 作り方
+      en: How it was created
+    description:
+      ja: "parcel・small_area・voronoi・parent_oaza（データセットの説明を参照）"
+      en: parcel, small_area, voronoi, parent_oaza (see the dataset description)
   - name: parcel_share
-    title: 筆の形の割合
-    description: "形の面積のうち筆を合わせた形の割合（0〜1）"
+    title:
+      ja: 筆の形の割合
+      en: Share of parcel shapes
+    description:
+      ja: "形の面積のうち筆を合わせた形の割合（0〜1）"
+      en: Ratio of the combined parcel shape to the area of the shape (0~1)

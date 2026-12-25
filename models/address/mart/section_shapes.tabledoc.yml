@@ -20,23 +20,49 @@ topics:
 sources: [minji05_00494]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: "6 桁（検査数字あり）"
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: "6 桁（検査数字あり）"
+      en: 6 digits (with check digit)
     entity: city
   - name: larger_section_town
-    title: 大字名
-    description: 原典のまま
+    title:
+      ja: 大字名
+      en: Oaza name
+    description:
+      ja: 原典のまま
+      en: As in the source
   - name: chome
-    title: 丁目名
-    description: 原典のまま全角数字（「３丁目」）
+    title:
+      ja: 丁目名
+      en: Chome name
+    description:
+      ja: 原典のまま全角数字（「３丁目」）
+      en: Full-width digits as in the source ("３丁目" (3-chome))
   - name: small_administrative_unit
-    title: 小字名
+    title:
+      ja: 小字名
+      en: Koaza name
   - name: parcels
-    title: 筆の数
-    description: 合わせた筆の数
+    title:
+      ja: 筆の数
+      en: Number of parcels
+    description:
+      ja: 合わせた筆の数
+      en: Number of parcels combined
   - name: geometry
-    title: 形
-    description: 筆の形を合わせた形（経緯度 JGD2011）
+    title:
+      ja: 形
+      en: Shape
+    description:
+      ja: 筆の形を合わせた形（経緯度 JGD2011）
+      en: Geometry of the parcel after shape adjustment (longitude/latitude, JGD2011)
   - name: moj_version
-    title: 元にした登記所備付地図のデータ
-    description: 合わせたときの geospatial.cadastral_maps のデータの目印（cadastral_maps のデータファイルの組の md5）
+    title:
+      ja: 元にした登記所備付地図のデータ
+      en: Registry office map data used as the base
+    description:
+      ja: 合わせたときの geospatial.cadastral_maps のデータの目印（cadastral_maps のデータファイルの組の md5）
+      en: Marker of the geospatial.cadastral_maps data at the time of matching (md5 of the set of cadastral_maps data files)
