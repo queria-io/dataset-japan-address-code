@@ -18,8 +18,8 @@ description:
 sources: [reinfolib, dataset, gis]
 columns:
   - name: city_code
-    title: 市区町村コード（取引の値のまま）
-    description: reinfolib の trade_prices の city_code と同じ値。先頭の 0 が落ちた 4 桁のことがあります
+    title: 市区町村コード
+    description: 5 桁。reinfolib の trade_prices の city_code と同じ値
   - name: district_name
     title: 地区名
     description: reinfolib の trade_prices の district_name と同じ値
