@@ -18,22 +18,46 @@ description:
 sources: [reinfolib, dataset, gis]
 columns:
   - name: city_code
-    title: 市区町村コード
-    description: 5 桁。reinfolib の trade_prices の city_code と同じ値
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁。reinfolib の trade_prices の city_code と同じ値
+      en: 5 digits. Same value as city_code of trade_prices in reinfolib
   - name: district_name
-    title: 地区名
-    description: reinfolib の trade_prices の district_name と同じ値
+    title:
+      ja: 地区名
+      en: District name
+    description:
+      ja: reinfolib の trade_prices の district_name と同じ値
+      en: Same value as district_name of trade_prices in reinfolib
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。当てた大字・町の市区町村
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。当てた大字・町の市区町村
+      en: 6 digits. Municipality of the assigned oaza/town
     entity: city
   - name: key_code
-    title: 小地域コード
-    description: e_stat の境界・国勢調査と同じ。当たらない地区は空
+    title:
+      ja: 小地域コード
+      en: Small area code
+    description:
+      ja: e_stat の境界・国勢調査と同じ。当たらない地区は空
+      en: Same as the e_stat boundaries and Population Census. Empty for districts with no match
     entity: small_area
   - name: town_code
-    title: 町コード
-    description: key_code の先頭 9 桁
+    title:
+      ja: 町コード
+      en: Town code
+    description:
+      ja: key_code の先頭 9 桁
+      en: First 9 digits of key_code
   - name: larger_section_town_count
-    title: 当たった大字・町の数
-    description: 1 なら大字・町が 1 つに決まります。0 は当たらない地区
+    title:
+      ja: 当たった大字・町の数
+      en: Number of matched oaza and towns
+    description:
+      ja: 1 なら大字・町が 1 つに決まります。0 は当たらない地区
+      en: If 1, the oaza/town is determined uniquely. 0 is for districts that match none
