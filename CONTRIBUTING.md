@@ -22,5 +22,3 @@ FDL_TOKEN=... scripts/build.sh
 - `scripts/bench_postal_code.sh` は同じ数字を表で出力します。当て方を変える前と後に実行して比較します
 
 2026 年 11 月の値: name 99.9%（92,040 件）、prefix 86%（179 件）、sub 100%（345 件）。
-
-公開中のバージョンを FDL v2 でも公開するときは、Actions の `Publish v2` を手動で実行します。
