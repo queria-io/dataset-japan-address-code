@@ -133,3 +133,7 @@ WHERE p.key_code LIKE '08220%'
 GROUP BY p.postal_code
 ORDER BY population DESC;
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
