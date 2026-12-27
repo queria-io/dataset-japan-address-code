@@ -14,14 +14,24 @@ description:
     Source: "Address Base Registry" (Digital Agency), "Population Census: Boundary Data by Town and Block" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications), "Registry Office Map Data" (Ministry of Justice), "Postal Code Data" (Japan Post), "Real Estate Information Library" (Ministry of Land, Infrastructure, Transport and Tourism), "List of Prefectural Labour Bureau Locations" (Ministry of Health, Labour and Welfare). Processed by Queria.
 image: cover.png
 topics:
-  - 住所
-  - 町字
-  - 小地域
-  - 対応表
-  - 地域コード
-  - 郵便番号
-  - 不動産取引
-  - ハローワーク
+  ja:
+    - 住所
+    - 町字
+    - 小地域
+    - 対応表
+    - 地域コード
+    - 郵便番号
+    - 不動産取引
+    - ハローワーク
+  en:
+    - addresses
+    - towns
+    - small areas
+    - crosswalk
+    - area codes
+    - postal codes
+    - real estate transactions
+    - Hello Work
 language: ja
 licenses:
   - JP-DIGITAL-ADDRESS-BR
