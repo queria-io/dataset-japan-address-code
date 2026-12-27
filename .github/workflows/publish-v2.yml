@@ -1,0 +1,37 @@
+name: Publish v2
+
+# 公開中の v1 のバージョンを、作り直さずに FDL v2 でも公開する。
+# 手元からは読み書きに時間がかかり、認証情報の有効期限 (1 時間) を超えるので、ここで実行する
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publish-v2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FDL_URL: https://github.com/queria-io/fdl/releases/download/cli-v2.0.0-alpha.6/fdl-x86_64-unknown-linux-gnu.tar.gz
+      FDL_SHA256: 5e83829fe99da88e00262004d4bc46c75d1319713d84bd6afa54cd224b7c1aa5
+      REMOTE: https://data.queria.io/datasets/queria/japan_address_code/
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: queria-io/dataset-shared
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Download FDL v2
+        run: |
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/fdl.tar.gz" "$FDL_URL"
+          echo "$FDL_SHA256  $RUNNER_TEMP/fdl.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/fdl.tar.gz" -C "$RUNNER_TEMP" fdl
+      - name: Publish
+        run: |
+          version=$(curl -fsS "${REMOTE}refs/heads/main")
+          uv run --no-project --python 3.13 --script scripts/publish_v2.py "$REMOTE" "$version" "$RUNNER_TEMP/fdl"
