@@ -24,6 +24,7 @@ columns:
     description:
       ja: 5 桁。reinfolib の trade_prices の city_code と同じ値
       en: 5 digits. Same value as city_code of trade_prices in reinfolib
+    entity: jp.city
   - name: district_name
     title:
       ja: 地区名

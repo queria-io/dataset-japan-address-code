@@ -34,6 +34,7 @@ columns:
     description:
       ja: local_government_code の先頭 5 桁
       en: First 5 digits of local_government_code
+    entity: jp.city
   - name: prefecture_code
     title:
       ja: 都道府県コード
