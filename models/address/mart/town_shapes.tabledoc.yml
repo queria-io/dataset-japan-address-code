@@ -14,6 +14,7 @@ description:
 topics:
   - 町字
   - 境界
+primary_key: [local_government_code, street_address_id]
 sources: [dataset, gis, minji05_00494]
 columns:
   - name: local_government_code

@@ -19,6 +19,7 @@ topics:
   - 郵便番号
   - 町字
   - 境界
+primary_key: [postal_code]
 sources: [dataset, gis, minji05_00494, download]
 columns:
   - name: postal_code

@@ -17,6 +17,7 @@ description:
     - The jurisdiction of a branch or annex (office_kind is branch or annex) is part of the jurisdiction of the main office, and can correspond to the same municipality as the main office's row.
     - Join public_employment.offices in mhlw on office_name, office_kind, and prefecture_code to get the location of an office.
     - Municipalities whose pre-merger or pre-renaming names remain in the jurisdiction list (such as Tamba-Sasayama City) have no match and no row.
+primary_key: [local_government_code, office_name, office_kind, item_order]
 sources: [roudoukyoku, dataset]
 columns:
   - name: local_government_code
