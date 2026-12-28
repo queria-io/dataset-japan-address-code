@@ -17,6 +17,7 @@ topics:
   - 町字
   - 郵便番号
   - 対応表
+primary_key: [local_government_code, street_address_id, postal_code]
 sources: [dataset, download]
 columns:
   - name: local_government_code

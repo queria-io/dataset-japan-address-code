@@ -20,6 +20,7 @@ topics:
   - 小地域
   - 対応表
   - 按分
+primary_key: [postal_code, key_code]
 sources: [dataset, gis, minji05_00494, download]
 columns:
   - name: postal_code

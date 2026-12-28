@@ -18,6 +18,7 @@ topics:
   - メッシュ
   - 対応表
   - 按分
+primary_key: [local_government_code, street_address_id, mesh_code]
 sources: [dataset, gis]
 columns:
   - name: local_government_code
