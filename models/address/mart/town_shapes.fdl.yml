@@ -1,0 +1,64 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: address.town_shapes
+title:
+  ja: 町字の形
+  en: Town shapes
+description:
+  ja: '町字の形です。公式の町字の形は無いため、国勢調査の小地域と法務省の地図の筆の形から作っています。
+
+
+    - 作り方は shape_method の値によって異なります'
+  en: 'Shapes of towns and blocks. There is no official shape data for towns and blocks,
+    so they are built from the small areas of the Population Census and the parcel
+    shapes of the Ministry of Justice map.
+
+
+    - The method of construction differs by the value of shape_method.'
+topics:
+- 町字
+- 境界
+primary_key:
+- local_government_code
+- street_address_id
+sources:
+- dataset
+- gis
+- minji05_00494
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁（検査数字あり）
+    en: 6 digits (with check digit)
+  entity: jp.city
+- name: street_address_id
+  title:
+    ja: 町字ID
+    en: Machiaza ID
+  description:
+    ja: 7 桁。local_government_code との組で一意
+    en: 7 digits. Unique in combination with local_government_code
+  entity: jp.town
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+  description:
+    ja: e_stat の small_area_boundaries と同じ測地系
+    en: Same geodetic datum as small_area_boundaries in e_stat
+- name: shape_method
+  title:
+    ja: 作り方
+    en: How it was created
+  description:
+    ja: parcel・small_area・voronoi・parent_oaza（データセットの説明を参照）
+    en: parcel, small_area, voronoi, parent_oaza (see the dataset description)
+- name: parcel_share
+  title:
+    ja: 筆の形の割合
+    en: Share of parcel shapes
+  description:
+    ja: 形の面積のうち筆を合わせた形の割合（0〜1）
+    en: Ratio of the combined parcel shape to the area of the shape (0~1)

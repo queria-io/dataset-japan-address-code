@@ -1,0 +1,98 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: address.town_small_areas
+title:
+  ja: 町字と小地域の対応
+  en: Towns and small areas
+description:
+  ja: '町字と国勢調査の小地域（令和 2 年）の対応です。1 行が町字と小地域の 1 組です。
+
+
+    - 町字は local_government_code と street_address_id の組で一意です。street_address_id だけで結合しないでください
+
+    - 町字と小地域が 1 対 1 に対応しないものがあります。match_type で対応の種類を確認してください'
+  en: 'A crosswalk between towns and blocks and the small areas of the Population
+    Census (2020). Each row is one pair of a town and a small area.
+
+
+    - A town is unique by the pair of local_government_code and street_address_id.
+    Do not join on street_address_id alone.
+
+    - Some towns do not correspond one to one to small areas. Check match_type for
+    the type of correspondence.'
+topics:
+- 町字
+- 小地域
+- 対応表
+sources:
+- dataset
+- gis
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁（検査数字あり）
+    en: 6 digits (with check digit)
+  entity: jp.city
+- name: street_address_id
+  title:
+    ja: 町字ID
+    en: Machiaza ID
+  description:
+    ja: 7 桁。local_government_code との組で一意
+    en: 7 digits. Unique in combination with local_government_code
+  entity: jp.town
+- name: key_code
+  title:
+    ja: 小地域コード
+    en: Small area code
+  description:
+    ja: 国勢調査の KEY_CODE。当たる小地域がない町字は空
+    en: Population Census KEY_CODE. Empty for town areas with no matching small area
+  entity: jp.small_area
+- name: match_type
+  title:
+    ja: 対応の種類
+    en: Type of correspondence
+  description: one_to_one・town_split・towns_merged・many_to_many
+- name: town_share
+  title:
+    ja: 町字のうちこの小地域に入る割合
+    en: Share of the machiaza falling within this small area
+  description:
+    ja: 0〜1。町字が 1 つの小地域にだけ当たるとき 1
+    en: 0-1. 1 when the town area matches only one small area
+- name: small_area_share
+  title:
+    ja: 小地域のうちこの町字に入る割合
+    en: Share of the small area falling within this town block
+  description:
+    ja: 0〜1。one_to_one のとき 1。それ以外は空
+    en: 0-1. 1 when one_to_one. Otherwise empty
+- name: method
+  title:
+    ja: 当て方
+    en: Matching method
+  description:
+    ja: name（名前の一致）、point（代表点が入る小地域）
+    en: name (name match), point (small area containing the representative point)
+- name: point_mismatch
+  title:
+    ja: 代表点の食い違い
+    en: Discrepancy between representative points
+  description:
+    ja: 名前で当たったが、代表点がこの小地域の外にあるとき true
+    en: true when matched by name but the representative point is outside this small
+      area
+- name: small_area_year
+  title:
+    ja: 小地域の年
+    en: Year of the small area
+  description:
+    ja: 小地域の境界の国勢調査の年
+    en: Year of the Population Census for the small area boundaries
+- name: valid_from
+  title:
+    ja: 町字の効力発生日
+    en: Effective date of machiaza
